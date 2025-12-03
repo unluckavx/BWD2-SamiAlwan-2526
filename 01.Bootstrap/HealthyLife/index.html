@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthyLife - Gezonde levensstijl</title>
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #27ae60;
+            --light-color: #f9f9f9;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-color);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        h4, h5 {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .highlight-box {
+            background-color: white;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-top: 1rem;
+        }
+
+        table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        th {
+            font-weight: 600;
+            padding: 1rem !important;
+        }
+
+        td {
+            padding: 1rem !important;
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: rgba(46, 204, 113, 0.05);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .img-fluid {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        figcaption {
+            font-style: italic;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>HealthyLife</h1>
+            <p class="lead">Jouw gids naar een gezondere levensstijl</p>
+        </div>
+    </header>
+
+    <main class="container">
+      
+        <section>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2>Voeding is de basis</h2>
+                    <p class="fs-5">Gezonde voeding levert energie, ondersteunt je immuunsysteem en zorgt voor een goed humeur. Focus op
+                        verse groenten, fruit, volkorenproducten en voldoende water.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="badge bg-success me-2">✓</span> Eet gevarieerd en kleurrijk</li>
+                        <li class="mb-2"><span class="badge bg-success me-2">✓</span> Beperk toegevoegde suikers</li>
+                        <li class="mb-2"><span class="badge bg-success me-2">✓</span> Drink minstens 1,5 liter water per dag</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <img src="img\healthy_food.png" alt="Gezonde voeding op een bord" class="img-fluid">
+                </div>
+            </div>
+        </section>
+
+      
+        <section>
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2>Blijf in beweging</h2>
+                    <p class="fs-5">Regelmatige lichaamsbeweging verlaagt stress, versterkt spieren en verbetert je concentratie. Kies een
+                        activiteit die je leuk vindt en bouw het rustig op.</p>
+                    <figure class="mt-4">
+                        <img src="img/fitness.webp" alt="Vrouw aan het joggen in de natuur" class="img-fluid">
+                        <figcaption>Een dagelijkse wandeling maakt al een groot verschil.</figcaption>
+                    </figure>
+                </div>
+                <div class="col-lg-4">
+                    <div class="highlight-box">
+                        <h4 class="text-success">Beweegtip van de week</h4>
+                        <p class="mb-0">Wissel eens de lift in voor de trap, of parkeer wat verder om extra stappen te zetten. Kleine
+                            gewoontes leiden tot groot effect.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section>
+            <h2>Mentale gezondheid</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="img/relax.webp" class="card-img-top" alt="Rustmoment met thee">
+                        <div class="card-body">
+                            <h5 class="card-title">Ontspan</h5>
+                            <p class="card-text">Neem regelmatig tijd voor jezelf. Een korte pauze vermindert stress en verhoogt focus.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="img/sleep.webp" class="card-img-top" alt="Goede nachtrust">
+                        <div class="card-body">
+                            <h5 class="card-title">Slaap goed</h5>
+                            <p class="card-text">Een goede nachtrust bevordert herstel en mentale veerkracht.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="img/nature2.webp" class="card-img-top" alt="Wandeling in het bos">
+                        <div class="card-body">
+                            <h5 class="card-title">Ga naar buiten</h5>
+                            <p class="card-text">Frisse lucht en natuur verbeteren je stemming en energiepeil.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+        <section>
+            <h2>Dagelijkse gewoontes</h2>
+            <p class="fs-5 mb-4">Een overzicht van gezonde dagelijkse gewoontes en hun voordelen.</p>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Gewoonte</th>
+                            <th scope="col">Voordeel</th>
+                            <th scope="col">Aanbevolen frequentie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>8 glazen water drinken</strong></td>
+                            <td>Hydratatie en energie</td>
+                            <td><span class="badge bg-success">Dagelijks</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>30 minuten wandelen</strong></td>
+                            <td>Betere conditie</td>
+                            <td><span class="badge bg-info">Minstens 5x/week</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Voldoende slaap</strong></td>
+                            <td>Mentale focus</td>
+                            <td><span class="badge bg-primary">Elke nacht</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2025 HealthyLife - Gezonde levensstijl</p>
+            <p class="mb-0 text-muted">Griestwerken: GreenMoment</p>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
