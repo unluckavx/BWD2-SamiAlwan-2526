@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <title>Casa Mexicana – Brussel</title>
+  <!-- Bootstrap CSS: voeg hier later de Bootstrap 5 CDN-link toe -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Eigen stijl -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="container d-flex justify-content-between align-items-center py-3">
+      <a href="#home" class="fw-bold fs-4 text-danger text-decoration-none">Casa Mexicana</a>
+
+      <ul class="list-unstyled d-flex gap-4 m-0">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#dagmenu">Dagmenu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#openingstijden">Openingstijden</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner text-center">
+      <h1 class="fw-bold">Casa Mexicana</h1>
+      <p class="lead">Authentieke Mexicaanse smaken, hartje Brussel.</p>
+      <a href="#menu" class="btn btn-warning btn-lg mt-3">Ontdek ons menu</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="container text-center">
+      <h2 class="section-title">Welkom in Casa Mexicana</h2>
+      <p class="section-text">
+        Bij ons proef je de warmte en kleuren van Mexico. Verse ingrediënten,
+        huisgemaakte salsa’s en een gezellige sfeer maken van elke maaltijd een kleine fiesta.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container text-center">
+      <h2 class="section-title">Populaire Gerechten</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card menu-card">
+            <img src="img/tacos.jpg" class="menu-img" alt="Tacos Al Pastor">
+            <div class="card-body">
+              <h5 class="fw-bold">Tacos Al Pastor</h5>
+              <p>Verse tortilla’s met gekruid varkensvlees, ananas en koriander.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card menu-card">
+            <img src="img/burrito.jpg" class="menu-img" alt="Classic Burrito">
+            <div class="card-body">
+              <h5 class="fw-bold">Classic Burrito</h5>
+              <p>Rijst, bonen, vlees naar keuze en verse salsa.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card menu-card">
+            <img src="img/nachos.jpg" class="menu-img" alt="Nachos Supreme">
+            <div class="card-body">
+              <h5 class="fw-bold">Nachos Supreme</h5>
+              <p>Krokante nachos met kaas, jalapeño, guacamole en tomaat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAGMENU -->
+  <section id="dagmenu">
+    <div class="container">
+      <h2 class="section-title">Dagmenu</h2>
+
+      <div class="daymenu-card p-4 mx-auto">
+        <p class="text-muted">Vandaag</p>
+        <h3 class="fw-bold">Fiesta Menu</h3>
+
+        <ul class="mt-3">
+          <li><strong>Voorgerecht:</strong> Nacho’s met huisgemaakte guacamole en salsa</li>
+          <li><strong>Hoofdgerecht:</strong> Tacos Al Pastor of Classic Burrito</li>
+          <li><strong>Dessert:</strong> Churros met chocoladesaus</li>
+        </ul>
+
+        <p class="fw-bold text-success fs-4 mt-3">€ 29,50 per persoon</p>
+        <p class="mt-2">Dit menu is enkel beschikbaar op reservatie. Vraag gerust naar onze vegetarische opties!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="section-title text-center">Wat onze gasten zeggen</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="review-card p-4">
+            <p class="review-stars">★★★★★</p>
+            <p>“Fantastisch eten en supervriendelijke bediening.”</p>
+            <p class="fw-bold text-muted">— Sarah, Brussel</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="review-card p-4">
+            <p class="review-stars">★★★★★</p>
+            <p>“De beste tacos die ik ooit gegeten heb.”</p>
+            <p class="fw-bold text-muted">— Ahmed, Schaarbeek</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="review-card p-4">
+            <p class="review-stars">★★★★☆</p>
+            <p>“Gezellige sfeer en fantastische nachos.”</p>
+            <p class="fw-bold text-muted">— Julie, Sint-Gillis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPENINGSTIJDEN -->
+  <section id="openingstijden">
+    <div class="container text-center">
+      <h2 class="section-title">Openingstijden</h2>
+
+      <table class="opening-table mx-auto fs-5">
+        <tbody>
+          <tr>
+            <td>Maandag</td>
+            <td>Gesloten</td>
+          </tr>
+          <tr>
+            <td>Dinsdag – Donderdag</td>
+            <td>11:30 – 22:00</td>
+          </tr>
+          <tr>
+            <td>Vrijdag – Zaterdag</td>
+            <td>11:30 – 23:30</td>
+          </tr>
+          <tr>
+            <td>Zondag</td>
+            <td>12:00 – 21:00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="mt-2">Keuken sluit 30 minuten voor sluitingstijd.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container text-center">
+      <h2 class="section-title">Bezoek ons</h2>
+
+      <p>Rue du Soleil 12, 1000 Brussel</p>
+      <p>Open van dinsdag tot zondag — zie onze openingstijden hierboven.</p>
+      <p>Tel: <a class="contact-link" href="tel:003221234567">02/123.45.67</a></p>
+      <p>E-mail: <a class="contact-link" href="mailto:hola@casamexicana.brussels">hola@casamexicana.brussels</a></p>
+
+      <a href="#" class="btn-red mt-3">Reserveer een tafel</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Casa Mexicana © 2025 — Authentieke Mexicaanse keuken in Brussel
+  </footer>
+
+</body>
+
+</html>

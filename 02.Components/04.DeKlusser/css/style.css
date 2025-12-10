@@ -1,0 +1,52 @@
+/* Verwijder alle standaard witruimte van browser en Bootstrap */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Donkere of eigen achtergrondkleur (vervang indien nodig) */
+body {
+  background-color: #000; /* zwart */
+  color: #fff; /* tekst wit zodat het leesbaar blijft */
+}
+
+/* Container zonder padding/margins */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 !important;
+}
+
+/* Bootstrap grid zonder witruimte */
+.row {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[class*="col"] {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Verwijder wit rondom secties */
+section, header, footer {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* Buttons zonder witvlak (pas aan zoals jij wil) */
+.btn {
+  border-radius: 0;
+  background: #333; 
+  color: #fff;
+  border: none;
+}
+
+/* Links zonder witte achtergrond */
+a {
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+}
