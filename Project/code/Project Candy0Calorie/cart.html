@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candy0Calories | Winkelwagen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-100%) rotate(30deg);
+      }
+
+      100% {
+        transform: translateX(100%) rotate(30deg);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    .animate-shine {
+      animation: shine 2s ease-in-out infinite;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ec4899, #be185d);
+      border-radius: 6px;
+      border: 2px solid #fdf2f8;
+    }
+
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(236, 72, 153, 0.2);
+    }
+
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ec4899, #be185d, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(to bottom right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.1) 50%,
+          rgba(255, 255, 255, 0) 100%);
+      transform: rotate(30deg);
+      transition: transform 0.6s;
+    }
+
+    .shine-effect:hover::after {
+      transform: rotate(30deg) translate(20%, 20%);
+    }
+
+
+    .candy-dot {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+    }
+
+  
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-spinner {
+      animation: spin 1s linear infinite;
+    }
+
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* Cart quantity buttons */
+    .quantity-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.3s;
+    }
+
+    .quantity-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .quantity-input {
+      width: 60px;
+      text-align: center;
+      border: none;
+      font-weight: bold;
+      font-size: 18px;
+      background: transparent;
+    }
+
+    /* Empty cart animation */
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .bounce-animation {
+      animation: bounce 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-pink-50 via-pink-100 to-white text-gray-800 relative overflow-x-hidden">
+
+  <!-- Decorative floating elements -->
+  <div class="candy-dot w-6 h-6 bg-pink-300 top-20 left-10 float-animation" style="animation-delay: 0s"></div>
+  <div class="candy-dot w-8 h-8 bg-purple-300 top-40 right-10 float-animation" style="animation-delay: 1s"></div>
+  <div class="candy-dot w-10 h-10 bg-rose-300 bottom-40 left-20 float-animation" style="animation-delay: 2s"></div>
+  <div class="candy-dot w-12 h-12 bg-pink-200 bottom-20 right-20 float-animation" style="animation-delay: 3s"></div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-content relative">
+      <button onclick="closeLogin()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+      <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Welkom terug!</h2>
+      <form id="loginForm" class="space-y-6">
+        <div>
+          <label class="block text-gray-700 mb-2 font-medium">E-mailadres</label>
+          <input type="email" required
+            class="w-full px-4 py-3 rounded-xl border-2 border-pink-100 focus:border-pink-500 focus:outline-none transition"
+            placeholder="voorbeeld@email.com">
+        </div>
+        <div>
+          <label class="block text-gray-700 mb-2 font-medium">Wachtwoord</label>
+          <input type="password" required
+            class="w-full px-4 py-3 rounded-xl border-2 border-pink-100 focus:border-pink-500 focus:outline-none transition"
+            placeholder="Je wachtwoord">
+        </div>
+        <button type="submit"
+          class="w-full bg-gradient-to-r from-pink-600 to-rose-600 text-white py-4 rounded-xl font-bold hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+          Inloggen
+        </button>
+      </form>
+      <p class="text-center mt-6 text-gray-600">
+        Nog geen account? <a href="#" class="text-pink-600 font-medium hover:underline">Registreer hier</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Checkout Success Modal -->
+  <div id="checkoutModal" class="modal-overlay hidden">
+    <div class="modal-content relative">
+      <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+      <div class="text-center">
+        <div
+          class="w-24 h-24 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-check text-white text-4xl"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-4 gradient-text">Bestelling Geplaatst!</h2>
+        <p class="text-gray-700 mb-6">
+          Bedankt voor je bestelling! Je ontvangt binnenkort een bevestigingsmail.
+        </p>
+        <p class="text-sm text-gray-600 mb-8">
+          Ordernummer: <span class="font-bold">C0C-<span id="orderNumber">00000</span></span>
+        </p>
+        <button onclick="closeCheckout()"
+          class="w-full bg-gradient-to-r from-pink-600 to-rose-600 text-white py-4 rounded-xl font-bold hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+          Terug naar winkel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-pink-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html"
+        class="text-3xl font-extrabold gradient-text hover:scale-105 transition-transform duration-300">
+        Candy0Calories
+      </a>
+
+      <div class="hidden md:flex items-center space-x-10">
+        <div class="flex space-x-8 font-medium text-gray-600">
+          <a href="index.html" class="hover:text-pink-600 transition hover:scale-105">Home</a>
+          <a href="about.html" class="hover:text-pink-600 transition hover:scale-105">Over ons</a>
+          <a href="products.html" class="hover:text-pink-600 transition hover:scale-105">Producten</a>
+          <a href="cart.html" class="text-pink-600 border-b-2 border-pink-600 pb-1">Winkelwagen</a>
+          <a href="faq.html" class="hover:text-pink-600 transition hover:scale-105">FAQ</a>
+          <a href="contact.html" class="hover:text-pink-600 transition hover:scale-105">Contact</a>
+        </div>
+
+        <div id="userArea" class="font-semibold text-pink-600">
+          <button onclick="openLogin()"
+            class="border-2 border-pink-400 px-5 py-2 rounded-xl hover:bg-pink-100 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            Inloggen
+          </button>
+        </div>
+
+        <div class="relative">
+          <button id="languageBtn"
+            class="flex items-center border border-gray-300 px-3 py-2 rounded-lg hover:bg-gray-100 transition hover:scale-105">
+            <span id="selectedFlag">🇳🇱</span>
+            <span id="selectedLang" class="ml-2 text-sm font-medium">Nederlands</span>
+            <svg class="ml-2 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="languageMenu"
+            class="absolute right-0 mt-2 bg-white/95 backdrop-blur-md border border-gray-300 rounded-xl shadow-xl w-40 hidden z-50 overflow-hidden">
+            <button onclick="applyLanguage('nl')" class="block px-4 py-3 text-left hover:bg-pink-50 transition">🇳🇱
+              Nederlands</button>
+            <button onclick="applyLanguage('fr')" class="block px-4 py-3 text-left hover:bg-pink-50 transition">🇫🇷
+              Français</button>
+            <button onclick="applyLanguage('en')" class="block px-4 py-3 text-left hover:bg-pink-50 transition">🇬🇧
+              English</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="md:hidden flex items-center space-x-4">
+        <button onclick="openLogin()"
+          class="border-2 border-pink-400 px-4 py-2 rounded-xl hover:bg-pink-100 transition">
+          Inloggen
+        </button>
+        <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Content -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200">
+      <div class="px-6 py-4 space-y-3">
+        <a href="index.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Home</a>
+        <a href="about.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Over ons</a>
+        <a href="products.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Producten</a>
+        <a href="cart.html"
+          class="block font-medium text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Winkelwagen</a>
+        <a href="faq.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">FAQ</a>
+        <a href="contact.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+    <div class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 gradient-text">Je Winkelwagen</h1>
+      <p class="text-gray-600 text-lg">Bekijk en beheer je producten voordat je afrekent</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Cart Items -->
+      <div class="lg:col-span-2">
+        <!-- Empty Cart State -->
+        <div id="emptyCart" class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-12 text-center hidden">
+          <div
+            class="w-32 h-32 rounded-full bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center mx-auto mb-8 bounce-animation">
+            <i class="fas fa-shopping-cart text-pink-500 text-5xl"></i>
+          </div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Je winkelwagen is leeg</h2>
+          <p class="text-gray-600 mb-8 max-w-md mx-auto">
+            Voeg onze heerlijke suikervrije snoepjes toe aan je winkelwagen om te beginnen met genieten!
+          </p>
+          <a href="products.html"
+            class="inline-flex items-center gap-3 bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold px-8 py-4 rounded-2xl hover:shadow-xl hover:scale-105 transition-all duration-300">
+            <i class="fas fa-store"></i> Shop onze producten
+          </a>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItems" class="space-y-6">
+          <!-- Product 1 -->
+          <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-6 card-hover">
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <div
+                class="w-24 h-24 rounded-2xl bg-gradient-to-br from-green-100 to-emerald-200 flex items-center justify-center">
+                <i class="fas fa-apple-alt text-green-500 text-4xl"></i>
+              </div>
+
+              <div class="flex-grow">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">Candy0Calories - Appelsmaak</h3>
+                    <p class="text-gray-600 mb-2">Verfrissende appelsmaak zonder calorieën</p>
+                    <div class="flex items-center gap-2">
+                      <span class="px-3 py-1 bg-pink-100 text-pink-700 text-sm font-bold rounded-full">Suikervrij</span>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 text-sm font-bold rounded-full">0
+                        Calorieën</span>
+                    </div>
+                  </div>
+                  <button onclick="removeItem(1)" class="text-gray-400 hover:text-red-500 transition">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
+                  <div class="flex items-center gap-4">
+                    <!-- Quantity Selector -->
+                    <div class="flex items-center bg-pink-50 rounded-xl p-1">
+                      <button onclick="updateQuantity(1, -1)"
+                        class="quantity-btn bg-white text-pink-600 hover:bg-pink-100">
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <input type="text" value="2" readonly class="quantity-input text-pink-700" id="quantity-1">
+                      <button onclick="updateQuantity(1, 1)"
+                        class="quantity-btn bg-white text-pink-600 hover:bg-pink-100">
+                        <i class="fas fa-plus"></i>
+                      </button>
+                    </div>
+
+                    <div class="text-gray-600">
+                      <span class="font-bold">€12,95</span> per stuk
+                    </div>
+                  </div>
+
+                  <div class="text-right">
+                    <div class="text-2xl font-bold text-pink-600">€25,90</div>
+                    <div class="text-sm text-gray-500">(2 × €12,95)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-6 card-hover">
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <div
+                class="w-24 h-24 rounded-2xl bg-gradient-to-br from-red-100 to-pink-200 flex items-center justify-center">
+                <i class="fas fa-strawberry text-red-500 text-4xl"></i>
+              </div>
+
+              <div class="flex-grow">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">Candy0Calories - Aardbeismaak</h3>
+                    <p class="text-gray-600 mb-2">Zomerse aardbeismaak zonder calorieën</p>
+                    <div class="flex items-center gap-2">
+                      <span class="px-3 py-1 bg-pink-100 text-pink-700 text-sm font-bold rounded-full">Suikervrij</span>
+                      <span class="px-3 py-1 bg-green-100 text-green-700 text-sm font-bold rounded-full">0
+                        Calorieën</span>
+                      <span
+                        class="px-3 py-1 bg-purple-100 text-purple-700 text-sm font-bold rounded-full">Premium</span>
+                    </div>
+                  </div>
+                  <button onclick="removeItem(2)" class="text-gray-400 hover:text-red-500 transition">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
+                  <div class="flex items-center gap-4">
+                    <!-- Quantity Selector -->
+                    <div class="flex items-center bg-pink-50 rounded-xl p-1">
+                      <button onclick="updateQuantity(2, -1)"
+                        class="quantity-btn bg-white text-pink-600 hover:bg-pink-100">
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <input type="text" value="1" readonly class="quantity-input text-pink-700" id="quantity-2">
+                      <button onclick="updateQuantity(2, 1)"
+                        class="quantity-btn bg-white text-pink-600 hover:bg-pink-100">
+                        <i class="fas fa-plus"></i>
+                      </button>
+                    </div>
+
+                    <div class="text-gray-600">
+                      <span class="font-bold">€12,95</span> per stuk
+                    </div>
+                  </div>
+
+                  <div class="text-right">
+                    <div class="text-2xl font-bold text-pink-600">€12,95</div>
+                    <div class="text-sm text-gray-500">(1 × €12,95)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Continue Shopping -->
+          <div class="bg-gradient-to-r from-pink-50 to-rose-50 rounded-3xl p-6 border border-pink-200">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 class="font-bold text-gray-800 text-lg mb-1">Mis je nog iets?</h3>
+                <p class="text-gray-600">Bekijk onze andere heerlijke smaken!</p>
+              </div>
+              <a href="products.html"
+                class="inline-flex items-center gap-3 border-2 border-pink-400 text-pink-600 font-bold px-8 py-3 rounded-2xl hover:bg-pink-50 transition-all duration-300 hover:scale-105">
+                <i class="fas fa-plus"></i> Voeg meer producten toe
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 sticky top-24">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">Besteloverzicht</h2>
+
+          <div class="space-y-4 mb-6">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Subtotaal</span>
+              <span class="font-bold" id="subtotal">€38,85</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Verzending</span>
+              <span class="font-bold text-green-600" id="shipping">Gratis</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Korting (nieuwsbrief)</span>
+              <span class="font-bold text-green-600">-€5,82</span>
+            </div>
+
+            <div class="border-t border-gray-200 pt-4 mt-4">
+              <div class="flex justify-between text-lg">
+                <span class="font-bold">Totaal</span>
+                <div>
+                  <span class="text-2xl font-bold text-pink-600" id="total">€33,03</span>
+                  <div class="text-sm text-gray-500">incl. 21% BTW</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Info -->
+          <div class="bg-gradient-to-r from-pink-50 to-rose-50 rounded-2xl p-4 mb-6">
+            <div class="flex items-center gap-3 mb-2">
+              <i class="fas fa-truck text-pink-500"></i>
+              <span class="font-bold text-gray-800">Gratis verzending</span>
+            </div>
+            <p class="text-sm text-gray-600">
+              Voor 22:00 besteld = morgen in huis!
+              <span class="font-bold text-green-600">✔ Gratis vanaf 2 producten</span>
+            </p>
+          </div>
+
+          <!-- Checkout Button -->
+          <button onclick="proceedToCheckout()"
+            class="w-full group bg-gradient-to-r from-pink-600 to-rose-600 text-white py-5 rounded-2xl text-xl font-bold hover:from-pink-700 hover:to-rose-700 transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-pink-300/50 relative overflow-hidden shine-effect mb-6">
+            <span class="relative z-10 flex items-center justify-center gap-3">
+              <span>Doorgaan naar betaling</span>
+              <i class="fas fa-lock"></i>
+            </span>
+          </button>
+
+          <!-- Secure Payment Info -->
+          <div class="text-center">
+            <div class="flex justify-center gap-4 mb-4">
+              <i class="fab fa-cc-visa text-2xl text-blue-600"></i>
+              <i class="fab fa-cc-mastercard text-2xl text-red-600"></i>
+              <i class="fab fa-cc-amex text-2xl text-blue-500"></i>
+              <i class="fab fa-cc-paypal text-2xl text-blue-400"></i>
+              <i class="fas fa-university text-2xl text-green-600"></i>
+            </div>
+            <p class="text-sm text-gray-600">
+              <i class="fas fa-shield-alt text-pink-500 mr-1"></i>
+              100% veilige betaling | 30-dagen retourgarantie
+            </p>
+          </div>
+
+          <!-- Discount Code -->
+          <div class="mt-8">
+            <div class="flex gap-2">
+              <input type="text" placeholder="Kortingscode"
+                class="flex-grow px-4 py-3 rounded-xl border-2 border-pink-100 focus:border-pink-500 focus:outline-none transition">
+              <button onclick="applyDiscount()"
+                class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-6 py-3 rounded-xl font-bold hover:from-purple-600 hover:to-indigo-600 transition-all duration-300">
+                Toepassen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-2 gap-4 mt-8">
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 text-center">
+            <i class="fas fa-leaf text-green-500 text-2xl mb-2"></i>
+            <div class="text-sm font-bold text-gray-800">100% Natuurlijk</div>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 text-center">
+            <i class="fas fa-heart text-red-500 text-2xl mb-2"></i>
+            <div class="text-sm font-bold text-gray-800">Diabetici-vriendelijk</div>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 text-center">
+            <i class="fas fa-truck text-blue-500 text-2xl mb-2"></i>
+            <div class="text-sm font-bold text-gray-800">Morgen Bezorgd</div>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 text-center">
+            <i class="fas fa-award text-yellow-500 text-2xl mb-2"></i>
+            <div class="text-sm font-bold text-gray-800">Premium Kwaliteit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frequently Bought Together -->
+    <div class="mt-16">
+      <h2 class="text-3xl font-bold mb-8 gradient-text">Vaak samen gekocht</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Suggested Product 1 -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-6 card-hover">
+          <div
+            class="w-20 h-20 rounded-2xl bg-gradient-to-br from-yellow-100 to-amber-200 flex items-center justify-center mb-4">
+            <i class="fas fa-lemon text-yellow-500 text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">Citroensmaak</h3>
+          <p class="text-gray-600 text-sm mb-4">Pittige en verfrissende citroensmaak</p>
+          <div class="flex justify-between items-center">
+            <span class="text-2xl font-bold text-pink-600">€12,95</span>
+            <button onclick="addSuggestedProduct('Citroensmaak')"
+              class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-5 py-2 rounded-xl hover:from-pink-600 hover:to-rose-600 transition-all duration-300">
+              <i class="fas fa-plus mr-2"></i> Toevoegen
+            </button>
+          </div>
+        </div>
+
+        <!-- Suggested Product 2 -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-6 card-hover">
+          <div
+            class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-100 to-indigo-200 flex items-center justify-center mb-4">
+            <i class="fas fa-grapes text-purple-500 text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">Berry Mix</h3>
+          <p class="text-gray-600 text-sm mb-4">Complexe berry mix met bosbes en framboos</p>
+          <div class="flex justify-between items-center">
+            <span class="text-2xl font-bold text-pink-600">€12,95</span>
+            <button onclick="addSuggestedProduct('Berry Mix')"
+              class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-5 py-2 rounded-xl hover:from-pink-600 hover:to-rose-600 transition-all duration-300">
+              <i class="fas fa-plus mr-2"></i> Toevoegen
+            </button>
+          </div>
+        </div>
+
+        <!-- Suggested Product 3 -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-6 card-hover">
+          <div
+            class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-200 flex items-center justify-center mb-4">
+            <i class="fas fa-gift text-blue-500 text-3xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">Proefpakket</h3>
+          <p class="text-gray-600 text-sm mb-4">4 verschillende smaken in één pakket</p>
+          <div class="flex justify-between items-center">
+            <span class="text-2xl font-bold text-pink-600">€44,95</span>
+            <button onclick="addSuggestedProduct('Proefpakket')"
+              class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-5 py-2 rounded-xl hover:from-pink-600 hover:to-rose-600 transition-all duration-300">
+              <i class="fas fa-plus mr-2"></i> Toevoegen
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer
+    class="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white pt-20 pb-10 relative overflow-hidden">
+    <!-- Footer decorative elements -->
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 to-purple-500"></div>
+    <div
+      class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gradient-to-br from-pink-500/10 to-purple-500/10 blur-3xl">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-4 gap-12">
+        <!-- Company info -->
+        <div>
+          <div class="flex items-center space-x-3 mb-8">
+            <div
+              class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center shadow-lg">
+              <i class="fas fa-candy-cane text-white text-xl"></i>
+            </div>
+            <div>
+              <span class="text-2xl font-extrabold">Candy0Calories</span>
+            </div>
+          </div>
+          <p class="text-gray-400 mb-8 leading-relaxed">
+            Premium suikervrije snoepjes voor een gezonde levensstijl zonder in te leveren op smaak.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="#"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-tiktok text-xl"></i>
+            </a>
+            <a href="#"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Snelle links</h3>
+          <ul class="space-y-4">
+            <li><a href="index.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Home</a></li>
+            <li><a href="about.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Over ons</a></li>
+            <li><a href="products.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Producten</a></li>
+            <li><a href="cart.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Winkelwagen</a></li>
+            <li><a href="faq.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> FAQ</a></li>
+            <li><a href="contact.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Klantenservice</h3>
+          <ul class="space-y-4">
+            <li><a href="#"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Veelgestelde
+                vragen</a></li>
+            <li><a href="#"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Verzending &
+                Levering</a></li>
+            <li><a href="#"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Retourneren</a></li>
+            <li><a href="#"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Privacybeleid</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Contactgegevens</h3>
+          <ul class="space-y-6">
+            <li class="flex items-start space-x-4">
+              <i class="fas fa-map-marker-alt text-pink-400 mt-1 text-xl"></i>
+              <span class="text-gray-400">Snoepstraat 123, 1000 Brussel</span>
+            </li>
+            <li class="flex items-center space-x-4">
+              <i class="fas fa-phone text-pink-400 text-xl"></i>
+              <span class="text-gray-400">+32 123 45 67 89</span>
+            </li>
+            <li class="flex items-center space-x-4">
+              <i class="fas fa-envelope text-pink-400 text-xl"></i>
+              <span class="text-gray-400">info@candy0calories.be</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Candy0Calories. Alle rechten voorbehouden.</p>
+        <p class="mt-2">Made with <i class="fas fa-heart text-pink-500"></i> for healthy snacking</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <div id="notificationContainer" class="fixed top-6 right-6 z-[1001] space-y-3"></div>
+
+  <script>
+
+
+
+    const cart = {
+      items: [
+        { id: 1, name: 'Candy0Calories - Appelsmaak', price: 12.95, quantity: 2 },
+        { id: 2, name: 'Candy0Calories - Aardbeismaak', price: 12.95, quantity: 1 }
+      ],
+      discount: 0.15,
+      freeShipping: true
+    };
+
+
+    function initializeCart() {
+      updateCartDisplay();
+      updateCartCount();
+    }
+
+
+    function updateQuantity(productId, change) {
+      const item = cart.items.find(item => item.id === productId);
+      if (item) {
+        const newQuantity = item.quantity + change;
+        if (newQuantity >= 1 && newQuantity <= 10) {
+          item.quantity = newQuantity;
+          document.getElementById(`quantity-${productId}`).value = newQuantity;
+          updateCartDisplay();
+          showNotification('Aantal bijgewerkt', 'success');
+        }
+      }
+    }
+
+
+    function removeItem(productId) {
+      cart.items = cart.items.filter(item => item.id !== productId);
+      updateCartDisplay();
+      showNotification('Product verwijderd uit winkelwagen', 'info');
+    }
+
+
+    function addSuggestedProduct(productName) {
+      const newId = Math.max(...cart.items.map(item => item.id)) + 1;
+      cart.items.push({
+        id: newId,
+        name: `Candy0Calories - ${productName}`,
+        price: 12.95,
+        quantity: 1
+      });
+      updateCartDisplay();
+      showNotification(`${productName} toegevoegd aan winkelwagen!`, 'success');
+      createConfetti();
+    }
+
+
+    function applyDiscount() {
+      const discountCode = document.querySelector('input[placeholder="Kortingscode"]').value;
+      if (discountCode.toUpperCase() === 'WELCOME15') {
+        cart.discount = 0.15;
+        updateCartDisplay();
+        showNotification('Kortingscode toegepast: 15% korting!', 'success');
+        createConfetti();
+      } else if (discountCode) {
+        showNotification('Ongeldige kortingscode', 'error');
+      }
+    }
+
+
+    function updateCartDisplay() {
+
+      const subtotal = cart.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const discountAmount = subtotal * cart.discount;
+      const total = subtotal - discountAmount;
+
+
+      document.getElementById('subtotal').textContent = `€${subtotal.toFixed(2)}`;
+      document.getElementById('total').textContent = `€${total.toFixed(2)}`;
+
+
+      if (cart.items.length === 0) {
+        document.getElementById('emptyCart').classList.remove('hidden');
+        document.getElementById('cartItems').classList.add('hidden');
+      } else {
+        document.getElementById('emptyCart').classList.add('hidden');
+        document.getElementById('cartItems').classList.remove('hidden');
+      }
+
+
+      const totalItems = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+      localStorage.setItem('cartCount', totalItems);
+    }
+
+
+    function updateCartCount() {
+      const cartIcon = document.getElementById('cartCount');
+      if (cartIcon) {
+        const totalItems = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+        if (totalItems > 0) {
+          cartIcon.textContent = totalItems;
+          cartIcon.classList.remove('hidden');
+        } else {
+          cartIcon.classList.add('hidden');
+        }
+      }
+    }
+
+
+    function proceedToCheckout() {
+      if (cart.items.length === 0) {
+        showNotification('Voeg eerst producten toe aan je winkelwagen', 'error');
+        return;
+      }
+
+
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+
+      const orderNum = Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('orderNumber').textContent = orderNum;
+
+
+      const order = {
+        id: `C0C-${orderNum}`,
+        date: new Date().toISOString(),
+        items: cart.items,
+        total: cart.items.reduce((sum, item) => sum + (item.price * item.quantity), 0) * (1 - cart.discount)
+      };
+      localStorage.setItem('lastOrder', JSON.stringify(order));
+
+
+      cart.items = [];
+      updateCartDisplay();
+      updateCartCount();
+    }
+
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+
+
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const languageBtn = document.getElementById('languageBtn');
+    const languageMenu = document.getElementById('languageMenu');
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    if (languageBtn) {
+      languageBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        languageMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Close language menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (languageMenu && !languageBtn.contains(e.target) && !languageMenu.contains(e.target)) {
+        languageMenu.classList.add('hidden');
+      }
+
+      if (mobileMenu && !mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+
+    // Taalfunctionaliteit
+    function applyLanguage(lang) {
+      const flagMap = {
+        'nl': '🇳🇱',
+        'fr': '🇫🇷',
+        'en': '🇬🇧'
+      };
+      const langMap = {
+        'nl': 'Nederlands',
+        'fr': 'Français',
+        'en': 'English'
+      };
+
+      document.getElementById('selectedFlag').textContent = flagMap[lang];
+      document.getElementById('selectedLang').textContent = langMap[lang];
+      languageMenu.classList.add('hidden');
+
+      // Update navigation
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        const text = link.textContent.trim().toLowerCase();
+        if (text.includes('winkelwagen') || text.includes('panier') || text.includes('cart')) {
+          link.textContent = lang === 'nl' ? 'Winkelwagen' : lang === 'fr' ? 'Panier' : 'Cart';
+        }
+      });
+
+      showNotification(`Taal gewijzigd naar ${langMap[lang]}`, 'success');
+    }
+
+    // Login modal functions
+    function openLogin() {
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLogin() {
+      document.getElementById('loginModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('loginModal')?.addEventListener('click', function (e) {
+      if (e.target === this) closeLogin();
+    });
+
+
+    document.getElementById('loginForm')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.innerHTML = '<i class="fas fa-spinner loading-spinner mr-2"></i> Bezig met inloggen...';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        closeLogin();
+
+        const userArea = document.getElementById('userArea');
+        if (userArea) {
+          userArea.innerHTML = `
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white">
+                <i class="fas fa-user"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium">Welkom, SuikerVrij!</p>
+                <button onclick="logout()" class="text-xs text-pink-400 hover:text-pink-600">Uitloggen</button>
+              </div>
+            </div>
+          `;
+        }
+
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        showNotification('Succesvol ingelogd!', 'success');
+      }, 1500);
+    });
+
+    function logout() {
+      const userArea = document.getElementById('userArea');
+      if (userArea) {
+        userArea.innerHTML = `
+          <button onclick="openLogin()" class="border-2 border-pink-400 px-5 py-2 rounded-xl hover:bg-pink-100 transition-all duration-300 hover:scale-105 hover:shadow-md">
+            Inloggen
+          </button>
+        `;
+      }
+      showNotification('Succesvol uitgelogd!', 'info');
+    }
+
+
+    function showNotification(message, type = 'info') {
+      const colors = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        info: 'bg-blue-500',
+        warning: 'bg-yellow-500'
+      };
+
+      const icon = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+
+      const notification = document.createElement('div');
+      notification.className = `${colors[type]} text-white px-6 py-4 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300`;
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <i class="fas ${icon[type]} mr-3 text-xl"></i>
+          <span>${message}</span>
+        </div>
+      `;
+
+      const container = document.getElementById('notificationContainer');
+      container.appendChild(notification);
+
+      setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+      }, 10);
+
+      setTimeout(() => {
+        notification.classList.add('translate-x-full');
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 300);
+      }, 5000);
+    }
+
+
+    function createConfetti() {
+      const colors = ['#ec4899', '#be185d', '#db2777', '#f472b6', '#f9a8d4'];
+      const confettiCount = 30;
+
+      for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.width = Math.random() * 10 + 5 + 'px';
+        confetti.style.height = confetti.style.width;
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+
+        document.body.appendChild(confetti);
+
+        const animation = confetti.animate([
+          {
+            transform: 'translateY(0) rotate(0deg)',
+            opacity: 1
+          },
+          {
+            transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`,
+            opacity: 0
+          }
+        ], {
+          duration: Math.random() * 3000 + 2000,
+          easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+        });
+
+        animation.onfinish = () => {
+          if (confetti.parentNode) {
+            document.body.removeChild(confetti);
+          }
+        };
+      }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeCart();
+
+      // Check if user is logged in
+      const user = localStorage.getItem('user');
+      if (user) {
+        try {
+          const userData = JSON.parse(user);
+          const userArea = document.getElementById('userArea');
+          if (userArea) {
+            const username = userData.name || userData.email?.split('@')[0] || 'SuikerVrij';
+            userArea.innerHTML = `
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-medium">Welkom, ${username}!</p>
+                  <button onclick="logout()" class="text-xs text-pink-400 hover:text-pink-600">Uitloggen</button>
+                </div>
+              </div>
+            `;
+          }
+        } catch (e) {
+          console.error('Error parsing user data:', e);
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

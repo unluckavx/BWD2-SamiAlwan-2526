@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candy0Calories | Over ons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ec4899, #be185d);
+      border-radius: 6px;
+      border: 2px solid #fdf2f8;
+    }
+
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ec4899, #be185d, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(236, 72, 153, 0.2);
+    }
+
+
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      border: 4px solid white;
+      box-shadow: 0 0 0 4px #fce7f3;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 20px;
+      width: 4px;
+      height: calc(100% + 40px);
+      background: linear-gradient(to bottom, #fce7f3, #fbcfe8, #fce7f3);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-pink-50 via-pink-100 to-white text-gray-800 relative overflow-x-hidden">
+
+
+  <div class="candy-dot w-6 h-6 bg-pink-300 top-20 left-10 absolute rounded-full animate-float"
+    style="animation-delay: 0s"></div>
+  <div class="candy-dot w-8 h-8 bg-purple-300 top-40 right-10 absolute rounded-full animate-float"
+    style="animation-delay: 1s"></div>
+  <div class="candy-dot w-10 h-10 bg-rose-300 bottom-40 left-20 absolute rounded-full animate-float"
+    style="animation-delay: 2s"></div>
+  <div class="candy-dot w-12 h-12 bg-pink-200 bottom-20 right-20 absolute rounded-full animate-float"
+    style="animation-delay: 3s"></div>
+  <div class="candy-dot w-7 h-7 bg-rose-200 top-1/3 left-1/4 absolute rounded-full animate-float"
+    style="animation-delay: 4s"></div>
+
+
+  <nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-pink-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html"
+        class="text-3xl font-extrabold gradient-text hover:scale-105 transition-transform duration-300">
+        Candy0Calories
+      </a>
+
+      <div class="hidden md:flex items-center space-x-10">
+        <div class="flex space-x-8 font-medium text-gray-600">
+          <a href="index.html" class="hover:text-pink-600 transition hover:scale-105">Home</a>
+          <a href="about.html" class="text-pink-600 border-b-2 border-pink-600 pb-1">Over ons</a>
+          <a href="products.html" class="hover:text-pink-600 transition hover:scale-105">Producten</a>
+          <a href="faq.html" class="hover:text-pink-600 transition hover:scale-105">FAQ</a>
+          <a href="contact.html" class="hover:text-pink-600 transition hover:scale-105">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+
+          <div class="relative">
+            <a href="cart.html" class="relative group">
+              <div
+                class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center border-2 border-pink-200 hover:border-pink-400 transition-all duration-300 hover:scale-105">
+                <i class="fas fa-shopping-cart text-2xl text-pink-600 group-hover:text-pink-700 transition-colors"></i>
+              </div>
+
+              <div
+                class="absolute -top-2 -right-2 bg-gradient-to-br from-pink-500 to-rose-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">
+                2
+              </div>
+            </a>
+          </div>
+
+
+          <a href="login.html"
+            class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center border-2 border-pink-200 hover:border-pink-400 transition-all duration-300 hover:scale-105">
+            <i class="fas fa-user text-xl text-pink-600"></i>
+          </a>
+
+
+          <div class="relative">
+            <button
+              class="flex items-center border border-gray-300 px-3 py-2 rounded-lg hover:bg-gray-100 transition hover:scale-105">
+              <span>🇳🇱</span>
+              <span class="ml-2 text-sm font-medium">Nederlands</span>
+              <svg class="ml-2 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="md:hidden flex items-center space-x-4">
+
+        <div class="relative">
+          <a href="cart.html" class="relative">
+            <div
+              class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center border-2 border-pink-200">
+              <i class="fas fa-shopping-cart text-xl text-pink-600"></i>
+            </div>
+            <div
+              class="absolute -top-1 -right-1 bg-gradient-to-br from-pink-500 to-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
+              2
+            </div>
+          </a>
+        </div>
+
+
+        <a href="login.html"
+          class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center border-2 border-pink-200">
+          <i class="fas fa-user text-lg text-pink-600"></i>
+        </a>
+
+
+        <button class="p-2 rounded-lg hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+
+    <div class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200">
+      <div class="px-6 py-4 space-y-3">
+        <a href="index.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Home</a>
+        <a href="about.html"
+          class="block font-medium text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Over ons</a>
+        <a href="products.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Producten</a>
+        <a href="cart.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition flex items-center justify-between">
+          <span>Winkelwagen</span>
+          <span class="bg-pink-100 text-pink-700 text-xs font-bold px-2 py-1 rounded-full">2</span>
+        </a>
+        <a href="faq.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">FAQ</a>
+        <a href="contact.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Contact</a>
+        <a href="login.html"
+          class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Inloggen</a>
+      </div>
+    </div>
+  </nav>
+  
+  <section class="relative py-24 md:py-32 max-w-7xl mx-auto px-6 overflow-hidden">
+
+    <div
+      class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gradient-to-br from-pink-200/30 to-rose-300/20 blur-3xl animate-pulse-glow">
+    </div>
+    <div
+      class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-gradient-to-tr from-purple-200/20 to-pink-300/30 blur-3xl animate-pulse-glow"
+      style="animation-delay: 1.5s"></div>
+
+    <div class="text-center relative z-10">
+      <div class="inline-flex items-center justify-center space-x-2 mb-8">
+        <div class="w-3 h-3 bg-pink-400 rounded-full"></div>
+        <div class="w-3 h-3 bg-pink-400 rounded-full"></div>
+        <div class="w-3 h-3 bg-pink-400 rounded-full"></div>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">
+        <span class="gradient-text">Ons Verhaal</span><br>
+        <span class="gradient-text">Onze Missie</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto mb-12 leading-relaxed">
+        Bij Candy0Calories geloven we dat gezond leven niet betekent dat je moet inleveren op smaak.
+        Wij zijn de pioniers in de revolutie van suikervrij genieten, waarbij wetenschappelijke innovatie
+        en culinaire perfectie samenkomen.
+      </p>
+
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mb-16">
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">2021</div>
+          <div class="text-gray-600 font-medium">Oprichting</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">10.000+</div>
+          <div class="text-gray-600 font-medium">Tevreden Klanten</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">2</div>
+          <div class="text-gray-600 font-medium">Innovatieve Producten</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">100%</div>
+          <div class="text-gray-600 font-medium">Suikervrij</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="relative max-w-7xl mx-auto px-6 py-20 overflow-hidden">
+
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=" 60" height="60" viewBox="0 0 60 60"
+      xmlns="http://www.w3.org/2000/svg" %3E%3Cg fill="none" fill-rule="evenodd" %3E%3Cg fill="%23f472b6"
+      fill-opacity="0.05" %3E%3Cpath
+      d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"
+      /%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+
+    <div class="relative z-10">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-16 text-center gradient-text">Onze Reis</h2>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="space-y-12">
+
+          <div class="timeline-item">
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-xl border border-pink-100/50">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center">
+                  <i class="fas fa-lightbulb text-pink-600 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">De Revolutie Begint</h3>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                Het jaar 2021 markeerde het begin van onze visie. Twee jonge ondernemers, Sami en Wassif,
+                identificeerden een groeiende behoefte in de markt: gezonde snoepalternatieven die niet
+                inboeten op smaak. Na maanden van intensief onderzoek en ontwikkeling in Belgische
+                voedseltechnologielaboratoria, werd het eerste prototype van Candy0Calories geboren.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-xl border border-pink-100/50">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center">
+                  <i class="fas fa-flask text-pink-600 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Wetenschappelijke Doorbraak</h3>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                Onze doorbraak kwam met de ontwikkeling van een gepatenteerde formule die natuurlijke
+                zoetstoffen combineert met botanische extracten. In samenwerking met voedingswetenschappers
+                van de Universiteit van Gent creëerden we een product dat niet alleen suikervrij is,
+                maar ook rijk aan antioxidanten en vezels. De unieke textuur en langdurige smaakbeleving
+                werden direct opgemerkt in de industrie.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-xl border border-pink-100/50">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center">
+                  <i class="fas fa-rocket text-pink-600 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Nationale Lancering</h3>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                De officiële lancering in 2022 overschreed alle verwachtingen. Binnen de eerste drie
+                maanden bereikten we meer dan 5.000 tevreden klanten. Onze producten werden snel
+                omarmd door gezondheidsbewuste consumenten, diabetici en atleten. De erkenning van
+                de Belgische Voedselveiligheidsautoriteit bevestigde de kwaliteit en veiligheid van
+                onze innovatieve formule.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-xl border border-pink-100/50">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center">
+                  <i class="fas fa-globe-europe text-pink-600 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Europese Expansie</h3>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                Vandaag staat Candy0Calories aan de vooravond van Europese expansie. Met distributiepartners
+                in Nederland, Frankrijk en Duitsland, werken we aan onze missie om gezonde snoepalternatieven
+                toegankelijk te maken voor iedereen. Ons onderzoeksteam ontwikkelt momenteel nieuwe smaken
+                en productlijnen, geïnspireerd door feedback van onze groeiende community.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="relative py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-16 text-center gradient-text">Onze Fundamenten</h2>
+
+      <div class="grid md:grid-cols-2 gap-12">
+
+        <div class="card-hover bg-white/80 backdrop-blur-sm p-10 rounded-4xl shadow-2xl relative overflow-hidden group">
+          <div
+            class="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-pink-100 to-rose-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500">
+          </div>
+
+          <div
+            class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mb-8 mx-auto relative z-10 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-bullseye text-3xl text-pink-600"></i>
+          </div>
+
+          <h2 class="text-3xl font-extrabold mb-6 text-center text-gray-800">Onze Missie</h2>
+
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              Wij transformeren de snoepindustrie door wetenschappelijk onderbouwde, suikervrije alternatieven
+              te bieden die geen compromissen sluiten op het gebied van smaak, textuur of genot.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Toegankelijkheid creëren voor diabetici en gezondheidsbewuste
+                  consumenten</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Transparantie in ingrediënten en productieprocessen waarborgen</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Continue innovatie in gezonde snacktechnologie bevorderen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-hover bg-white/80 backdrop-blur-sm p-10 rounded-4xl shadow-2xl relative overflow-hidden group">
+          <div
+            class="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-rose-100 to-purple-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500">
+          </div>
+
+          <div
+            class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mb-8 mx-auto relative z-10 group-hover:rotate-12 transition-transform duration-300">
+            <i class="fas fa-eye text-3xl text-pink-600"></i>
+          </div>
+
+          <h2 class="text-3xl font-extrabold mb-6 text-center text-gray-800">Onze Visie</h2>
+
+          <div class="space-y-6">
+            <p class="text-gray-700 leading-relaxed">
+              Candy0Calories streeft ernaar de Europese leider te worden in gezonde snackinnovaties,
+              waarbij we een nieuw tijdperk inluiden van verantwoord genieten zonder gezondheidscompromissen.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <i class="fas fa-star text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Europese marktleider worden in suikervrije snoepalternatieven</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fas fa-star text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Wetenschappelijke doorbraken realiseren in voedingsinnovatie</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fas fa-star text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Een community bouwen van 1 miljoen tevreden gezondheidsbewuste
+                  klanten</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fas fa-star text-pink-500 mt-1"></i>
+                <span class="text-gray-700">Duurzame en ethische productieprocessen pionieren</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="relative py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-16 text-center gradient-text">Onze Kernwaarden</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div
+          class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl border border-pink-100/50 text-center hover:scale-105 transition-transform duration-300">
+          <div
+            class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mb-6 mx-auto">
+            <i class="fas fa-microscope text-2xl text-pink-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-4">Wetenschappelijke Integriteit</h3>
+          <p class="text-gray-700">
+            Elk product is het resultaat van grondig onderzoek en klinische validatie.
+            We baseren onze claims op wetenschappelijk bewijs en transparante data.
+          </p>
+        </div>
+        <div
+          class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl border border-pink-100/50 text-center hover:scale-105 transition-transform duration-300">
+          <div
+            class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mb-6 mx-auto">
+            <i class="fas fa-leaf text-2xl text-pink-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-4">Natuurlijke Excellentie</h3>
+          <p class="text-gray-700">
+            We gebruiken alleen natuurlijke, gecertificeerde ingrediënten van de hoogste kwaliteit.
+            Geen kunstmatige toevoegingen, alleen pure, natuurzuivere componenten.
+          </p>
+        </div>
+
+
+        <div
+          class="bg-white/80 backdrop-blur-sm p-8 rounded-3xl border border-pink-100/50 text-center hover:scale-105 transition-transform duration-300">
+          <div
+            class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mb-6 mx-auto">
+            <i class="fas fa-users text-2xl text-pink-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-4">Klantgerichte Innovatie</h3>
+          <p class="text-gray-700">
+            Onze productontwikkeling wordt gedreven door echte klantbehoeften.
+            We luisteren, leren en evolueren continu om aan verwachtingen te voldoen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="relative py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-20 text-center gradient-text">Het Team Achter de Revolutie</h2>
+
+      <div class="grid md:grid-cols-2 gap-12">
+
+        <div
+          class="card-hover bg-white/80 backdrop-blur-sm p-10 rounded-4xl shadow-2xl text-center relative overflow-hidden group">
+          <div
+            class="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-pink-100 to-rose-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500">
+          </div>
+
+          <div class="relative mb-8">
+            <div
+              class="w-48 h-48 bg-gradient-to-br from-pink-200 to-rose-200 rounded-full mx-auto mb-6 shadow-2xl border-8 border-white/80 transform group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+              <i class="fas fa-user text-6xl text-pink-600"></i>
+            </div>
+
+
+            <div class="absolute -top-2 -left-2 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-lightbulb text-pink-500"></i>
+            </div>
+            <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-chart-line text-rose-500"></i>
+            </div>
+          </div>
+
+          <h3 class="text-2xl md:text-3xl font-extrabold mb-3 text-gray-800">Sami Alwan</h3>
+          <div
+            class="inline-block bg-gradient-to-r from-pink-100 to-rose-100 text-pink-700 font-bold px-6 py-2 rounded-full mb-6">
+            <i class="fas fa-crown mr-2"></i> Chief Executive Officer & Co-founder
+          </div>
+
+          <p class="text-gray-700 leading-relaxed mb-8">
+            Als visionair leider brengt Sami meer dan 12 jaar ervaring in voedingswetenschap en
+            bedrijfsstrategie. Met een achtergrond in biotechnologie aan de KU Leuven, leidt hij
+            onze onderzoeks- en ontwikkelingsafdeling. Zijn expertise in functionele ingrediënten
+            en zijn passie voor gezondheidsinnovatie vormen de kern van onze productformules.
+          </p>
+
+          <div class="flex justify-center space-x-6">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-pink-600">12+</div>
+              <div class="text-sm text-gray-600">Jaren Ervaring</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-pink-600">3</div>
+              <div class="text-sm text-gray-600">Patenten</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-pink-600">PhD</div>
+              <div class="text-sm text-gray-600">Biotechnologie</div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="card-hover bg-white/80 backdrop-blur-sm p-10 rounded-4xl shadow-2xl text-center relative overflow-hidden group">
+          <div
+            class="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-rose-100 to-purple-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500">
+          </div>
+
+          <div class="relative mb-8">
+            <div
+              class="w-48 h-48 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full mx-auto mb-6 shadow-2xl border-8 border-white/80 transform group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+              <i class="fas fa-user text-6xl text-purple-600"></i>
+            </div>
+
+
+            <div class="absolute -top-2 -left-2 w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-bullhorn text-purple-500"></i>
+            </div>
+            <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+              <i class="fas fa-handshake text-pink-500"></i>
+            </div>
+          </div>
+
+          <h3 class="text-2xl md:text-3xl font-extrabold mb-3 text-gray-800">Wassif Ben Mokkadem</h3>
+          <div
+            class="inline-block bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 font-bold px-6 py-2 rounded-full mb-6">
+            <i class="fas fa-chart-network mr-2"></i> Chief Operations Officer & Co-founder
+          </div>
+
+          <p class="text-gray-700 leading-relaxed mb-8">
+            Wassif combineert een achtergrond in bedrijfskunde met een passie voor duurzame
+            voedingssystemen. Als operationeel leider optimaliseert hij onze toeleveringsketen
+            en breidt hij onze marktbereik uit. Zijn strategische partnerships met distributiekanalen
+            en zijn focus op klanttevredenheid hebben de exponentiële groei van Candy0Calories mogelijk gemaakt.
+          </p>
+
+          <div class="flex justify-center space-x-6">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-purple-600">15+</div>
+              <div class="text-sm text-gray-600">Jaren Business</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-purple-600">50+</div>
+              <div class="text-sm text-gray-600">Partners</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-purple-600">MBA</div>
+              <div class="text-sm text-gray-600">Operations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="relative py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6">
+      <div
+        class="bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 rounded-4xl p-12 md:p-16 shadow-2xl overflow-hidden relative">
+
+        <div class="absolute inset-0">
+          <div class="absolute top-1/4 left-1/4 w-3 h-3 bg-white/30 rounded-full animate-pulse"></div>
+          <div class="absolute top-1/3 right-1/3 w-4 h-4 bg-white/40 rounded-full animate-pulse"
+            style="animation-delay: 0.5s"></div>
+          <div class="absolute bottom-1/4 left-1/3 w-2 h-2 bg-white/20 rounded-full animate-pulse"
+            style="animation-delay: 1s"></div>
+        </div>
+
+        <div class="relative z-10 text-center">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-8">De Toekomst van Gezond Genieten</h2>
+
+          <p class="text-pink-100 text-xl mb-12 leading-relaxed max-w-3xl mx-auto">
+            Onze reis is pas net begonnen. We werken aan geavanceerde productlijnen, internationale
+            expansie en baanbrekend onderzoek dat de normen voor gezonde snacks opnieuw zal definiëren.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+              <i class="fas fa-globe-europe text-white text-3xl mb-4"></i>
+              <h4 class="text-white font-bold text-lg mb-2">Europese Expansie</h4>
+              <p class="text-pink-200 text-sm">Uitbreiding naar 10 Europese landen in 2024</p>
+            </div>
+            <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+              <i class="fas fa-flask text-white text-3xl mb-4"></i>
+              <h4 class="text-white font-bold text-lg mb-2">Nieuwe Innovaties</h4>
+              <p class="text-pink-200 text-sm">5 nieuwe productlijnen in ontwikkeling</p>
+            </div>
+            <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
+              <i class="fas fa-seedling text-white text-3xl mb-4"></i>
+              <h4 class="text-white font-bold text-lg mb-2">Duurzaamheid</h4>
+              <p class="text-pink-200 text-sm">100% duurzame verpakkingen in 2025</p>
+            </div>
+          </div>
+
+          <a href="contact.html"
+            class="inline-flex items-center gap-3 bg-white text-pink-700 font-bold px-10 py-4 rounded-2xl hover:bg-pink-50 hover:shadow-2xl hover:scale-105 transition-all duration-300 shadow-lg text-lg">
+            <i class="fas fa-handshake"></i> Word Onze Partner
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer
+    class="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white pt-20 pb-10 relative overflow-hidden">
+
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 to-purple-500"></div>
+    <div
+      class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gradient-to-br from-pink-500/10 to-purple-500/10 blur-3xl">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-4 gap-12">
+        <div>
+          <div class="flex items-center space-x-3 mb-8">
+            <div
+              class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center shadow-lg">
+              <i class="fas fa-candy-cane text-white text-xl"></i>
+            </div>
+            <div>
+              <span class="text-2xl font-extrabold">Candy0Calories</span>
+            </div>
+          </div>
+          <p class="text-gray-400 mb-8 leading-relaxed">
+            Premium suikervrije snoepjes voor een gezonde levensstijl zonder in te leveren op smaak.
+          </p>
+          <div class="flex space-x-4">
+            <a href="https://facebook.com" target="_blank"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="https://tiktok.com" target="_blank"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-tiktok text-xl"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank"
+              class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Snelle links</h3>
+          <ul class="space-y-4">
+            <li><a href="index.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Home</a></li>
+            <li><a href="about.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Over ons</a></li>
+            <li><a href="products.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Producten</a></li>
+            <li><a href="faq.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> FAQ</a></li>
+            <li><a href="contact.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+                <i class="fas fa-chevron-right text-xs"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Klantenservice</h3>
+          <ul class="space-y-4">
+            <li><a href="faq.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Veelgestelde
+                vragen</a></li>
+            <li><a href="faq.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Verzending &
+                Levering</a></li>
+            <li><a href="faq.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Retourneren</a></li>
+            <li><a href="faq.html"
+                class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Privacybeleid</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Contactgegevens</h3>
+          <ul class="space-y-6">
+            <li class="flex items-start space-x-4">
+              <i class="fas fa-map-marker-alt text-pink-400 mt-1 text-xl"></i>
+              <span class="text-gray-400">Snoepstraat 123, 1000 Brussel</span>
+            </li>
+            <li class="flex items-center space-x-4">
+              <i class="fas fa-phone text-pink-400 text-xl"></i>
+              <span class="text-gray-400">+32 483 18 00 27</span>
+            </li>
+            <li class="flex items-center space-x-4">
+              <i class="fas fa-envelope text-pink-400 text-xl"></i>
+              <span class="text-gray-400">Candy0Calories@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Candy0Calories. Alle rechten voorbehouden.</p>
+        <p class="mt-2">Made with <i class="fas fa-heart text-pink-500"></i> for healthy snacking</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

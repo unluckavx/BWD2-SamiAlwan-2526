@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candy0Calories | Producten</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% {
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    
+    .animate-bounce {
+      animation: bounce 0.5s ease;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ec4899, #be185d);
+      border-radius: 6px;
+      border: 2px solid #fdf2f8;
+    }
+    
+    .product-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .product-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(236, 72, 153, 0.25);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #ec4899, #be185d, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(30deg);
+      transition: transform 0.6s;
+    }
+    
+    .shine-effect:hover::after {
+      transform: rotate(30deg) translate(20%, 20%);
+    }
+    
+    .candy-dot {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+    }
+    
+    .sparkle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    
+    .price-tag {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .price-tag::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .price-tag:hover::before {
+      left: 100%;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .login-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.25rem;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .login-icon-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+      border-color: white;
+    }
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.25rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    }
+
+    .user-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      opacity: 0.7;
+    }
+
+    .user-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 10px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      min-width: 200px;
+      z-index: 100;
+      overflow: hidden;
+      border: 1px solid #f3f4f6;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .user-menu.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .user-menu-item {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #4b5563;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #f3f4f6;
+      cursor: pointer;
+    }
+
+    .user-menu-item:hover {
+      background-color: #fdf2f8;
+      color: #be185d;
+    }
+
+    .user-menu-item:last-child {
+      border-bottom: none;
+      color: #ef4444;
+    }
+
+    .user-menu-item:last-child:hover {
+      background-color: #fef2f2;
+    }
+
+    .user-info {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      padding: 12px 16px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: #be185d;
+      font-size: 0.95rem;
+    }
+
+    .user-email {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-pink-50 via-pink-100 to-white text-gray-800 relative overflow-x-hidden">
+
+  <div class="candy-dot w-6 h-6 bg-pink-300 top-20 left-10 float-animation" style="animation-delay: 0s"></div>
+  <div class="candy-dot w-8 h-8 bg-purple-300 top-40 right-10 float-animation" style="animation-delay: 1s"></div>
+  <div class="candy-dot w-10 h-10 bg-rose-300 bottom-40 left-20 float-animation" style="animation-delay: 2s"></div>
+  <div class="candy-dot w-12 h-12 bg-pink-200 bottom-20 right-20 float-animation" style="animation-delay: 3s"></div>
+  <div class="candy-dot w-7 h-7 bg-rose-200 top-1/3 left-1/4 float-animation" style="animation-delay: 4s"></div>
+
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal-content relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+      <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Welkom terug!</h2>
+      <form id="loginForm" class="space-y-6">
+        <div>
+          <label class="block text-gray-700 mb-2 font-medium">E-mailadres</label>
+          <input type="email" id="loginEmail" required 
+            class="w-full px-4 py-3 rounded-xl border-2 border-pink-100 focus:border-pink-500 focus:outline-none transition"
+            placeholder="voorbeeld@email.com" value="test@test.com">
+        </div>
+        <div>
+          <label class="block text-gray-700 mb-2 font-medium">Wachtwoord</label>
+          <input type="password" id="loginPassword" required 
+            class="w-full px-4 py-3 rounded-xl border-2 border-pink-100 focus:border-pink-500 focus:outline-none transition"
+            placeholder="Je wachtwoord" value="1234">
+        </div>
+        <button type="submit" 
+          class="w-full bg-gradient-to-r from-pink-600 to-rose-600 text-white py-4 rounded-xl font-bold hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+          Inloggen
+        </button>
+      </form>
+      <p class="text-center mt-6 text-gray-600">
+        Nog geen account? <a href="#" class="text-pink-600 font-medium hover:underline">Registreer hier</a>
+      </p>
+    </div>
+  </div>
+
+  <nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-pink-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-3xl font-extrabold gradient-text hover:scale-105 transition-transform duration-300">
+        Candy0Calories
+      </a>
+
+      <div class="hidden md:flex items-center space-x-10">
+        <div class="flex space-x-8 font-medium text-gray-600">
+          <a href="index.html" class="hover:text-pink-600 transition hover:scale-105">Home</a>
+          <a href="about.html" class="hover:text-pink-600 transition hover:scale-105">Over ons</a>
+          <a href="products.html" class="text-pink-600 border-b-2 border-pink-600 pb-1">Producten</a>
+          <a href="faq.html" class="hover:text-pink-600 transition hover:scale-105">FAQ</a>
+          <a href="contact.html" class="hover:text-pink-600 transition hover:scale-105">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+    
+          <div class="relative">
+            <a href="cart.html" class="relative group">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center border-2 border-pink-200 hover:border-pink-400 transition-all duration-300 hover:scale-105">
+                <i class="fas fa-shopping-cart text-2xl text-pink-600 group-hover:text-pink-700 transition-colors"></i>
+              </div>
+              <div id="cartBadge" class="cart-badge hidden">0</div>
+            </a>
+          </div>
+
+          
+          <div id="userArea" class="relative">
+          
+            <button onclick="openLoginModal()" class="login-icon-btn hover:scale-105 transition-transform">
+              <i class="fas fa-user"></i>
+            </button>
+          </div>
+
+          <div class="relative">
+            <button id="languageBtn" class="flex items-center border border-gray-300 px-3 py-2 rounded-lg hover:bg-gray-100 transition hover:scale-105">
+              <span id="selectedFlag">🇳🇱</span>
+              <span id="selectedLang" class="ml-2 text-sm font-medium">Nederlands</span>
+              <svg class="ml-2 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div id="languageMenu" class="absolute right-0 mt-2 bg-white/95 backdrop-blur-md border border-gray-300 rounded-xl shadow-xl w-40 hidden z-50 overflow-hidden">
+              <button onclick="applyLanguage('nl')" class="block px-4 py-3 text-left hover:bg-pink-50 transition">🇳🇱 Nederlands</button>
+              <button onclick="applyLanguage('fr')" class="block px-4 py-3 text-left hover:bg-pink-50 transition">🇫🇷 Français</button>
+              <button onclick="applyLanguage('en')" class="block px-4 py-3 text-left hover:bg-pink-50 transition">🇬🇧 English</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:hidden flex items-center space-x-4">
+
+        <div class="relative">
+          <a href="cart.html" class="relative">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center border-2 border-pink-200">
+              <i class="fas fa-shopping-cart text-xl text-pink-600"></i>
+            </div>
+            <div id="cartBadgeMobile" class="cart-badge hidden text-xs" style="width: 18px; height: 18px; font-size: 10px;">0</div>
+          </a>
+        </div>
+   
+        <div id="mobileUserArea" class="relative">
+          <button onclick="openLoginModal()" class="login-icon-btn" style="width: 40px; height: 40px; font-size: 1rem;">
+            <i class="fas fa-user"></i>
+          </button>
+        </div>
+        
+        <button id="mobileMenuBtn" class="p-2 rounded-lg hover:bg-gray-100 transition">
+          <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200">
+      <div class="px-6 py-4 space-y-3">
+        <a href="index.html" class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Home</a>
+        <a href="about.html" class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Over ons</a>
+        <a href="products.html" class="block font-medium text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Producten</a>
+        <a href="cart.html" class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition flex items-center justify-between">
+          <span>Winkelwagen</span>
+          <span id="mobileCartCount" class="bg-pink-100 text-pink-700 text-xs font-bold px-2 py-1 rounded-full">0</span>
+        </a>
+        <a href="faq.html" class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">FAQ</a>
+        <a href="contact.html" class="block font-medium hover:text-pink-600 py-2 px-4 rounded-lg hover:bg-pink-50 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative py-24 md:py-32 max-w-7xl mx-auto px-6 overflow-hidden">
+
+    <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gradient-to-br from-pink-200/30 to-rose-300/20 blur-3xl pulse-glow"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-gradient-to-tr from-purple-200/20 to-pink-300/30 blur-3xl pulse-glow" style="animation-delay: 1.5s"></div>
+    
+    <div class="text-center relative z-10">
+      <div class="inline-flex items-center justify-center space-x-2 mb-8">
+        <div class="w-3 h-3 bg-pink-400 rounded-full"></div>
+        <div class="w-3 h-3 bg-pink-400 rounded-full"></div>
+        <div class="w-3 h-3 bg-pink-400 rounded-full"></div>
+      </div>
+      
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">
+        <span class="gradient-text">Onze Premium</span><br>
+        <span class="gradient-text">Producten</span>
+      </h1>
+      
+      <p class="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto mb-12 leading-relaxed">
+        Ontdek onze innovatieve snoepjes zonder suiker en zonder calorieën. Elke smaak is een meesterwerk van gezond genot.
+      </p>
+      
+      <div class="grid grid-cols-3 gap-8 max-w-2xl mx-auto mb-16">
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">100%</div>
+          <div class="text-gray-600 font-medium">Suikervrij</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">0</div>
+          <div class="text-gray-600 font-medium">Calorieën</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-pink-600 mb-2">4</div>
+          <div class="text-gray-600 font-medium">Unieke Smaken</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative max-w-7xl mx-auto px-6 pb-32 overflow-hidden">
+
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23f472b6" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+    
+    <div class="grid md:grid-cols-2 gap-16 relative z-10">
+ 
+      <div class="product-card bg-white/80 backdrop-blur-sm p-12 rounded-4xl shadow-2xl cursor-pointer flex flex-col items-center text-center relative overflow-hidden group fade-in-up">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-pink-100 to-rose-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+        
+        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+          <span class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg">
+            BESTSELLER
+          </span>
+        </div>
+        
+        <div class="relative mb-10">
+          <img src="images/classiek.png" alt="Candy0Calories Classic" 
+            class="h-64 mb-6 rounded-2xl object-contain transform group-hover:scale-110 transition-transform duration-500" />
+  
+          <div class="absolute -top-3 -left-3 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-leaf text-pink-500 text-xl"></i>
+          </div>
+          <div class="absolute -bottom-3 -right-3 w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-heart text-rose-500 text-xl"></i>
+          </div>
+        </div>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-gray-800">Candy0Calories Classic</h2>
+
+        <p class="mb-8 text-gray-700 text-lg leading-relaxed max-w-md">
+          De klassieker die de revolutie begon. Perfecte smaak zonder een gram suiker of calorie. Ideaal voor diabetici en iedereen die bewust leeft.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mb-10 w-full max-w-sm">
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-pink-500"></i>
+            <span class="text-gray-700">0% Suiker</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-pink-500"></i>
+            <span class="text-gray-700">0 Calorieën</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-pink-500"></i>
+            <span class="text-gray-700">Diabetici-proof</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-pink-500"></i>
+            <span class="text-gray-700">100% Natuurlijk</span>
+          </div>
+        </div>
+
+        <div class="price-tag bg-gradient-to-r from-pink-50 to-rose-50 border-2 border-pink-200 rounded-2xl px-8 py-4 mb-10">
+          <div class="text-3xl md:text-4xl font-extrabold text-pink-600">€5,99</div>
+          <div class="text-gray-600 text-sm">per verpakking</div>
+        </div>
+
+        <a href="product.html?id=1"
+          class="group relative w-full max-w-sm bg-gradient-to-r from-pink-600 to-rose-600 text-white text-lg font-bold py-5 rounded-2xl shadow-xl hover:shadow-pink-300/50 transition-all duration-300 hover:scale-105 overflow-hidden shine-effect block text-center">
+          <span class="relative z-10 inline-flex items-center justify-center gap-3">
+            Bekijk en Bestel <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </span>
+        </a>
+      </div>
+
+ 
+      <div class="product-card bg-white/80 backdrop-blur-sm p-12 rounded-4xl shadow-2xl cursor-pointer flex flex-col items-center text-center relative overflow-hidden group fade-in-up" style="animation-delay: 0.2s">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-rose-100 to-purple-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+        
+  
+        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+          <span class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg">
+            POPULAIR
+          </span>
+        </div>
+        
+        <div class="relative mb-10">
+          <img src="images/Energiekproduct.png" alt="Candy0Calories Energy" 
+            class="h-64 mb-6 rounded-2xl object-contain transform group-hover:scale-110 transition-transform duration-500" />
+     
+          <div class="absolute -top-3 -left-3 w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-bolt text-purple-500 text-xl"></i>
+          </div>
+          <div class="absolute -bottom-3 -right-3 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+            <i class="fas fa-star text-pink-500 text-xl"></i>
+          </div>
+        </div>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-gray-800">Candy0Calories Energy</h2>
+
+        <p class="mb-8 text-gray-700 text-lg leading-relaxed max-w-md">
+          Voor de actieve levensstijl. Boost je prestaties met onze energievullende formule zonder suiker of calorieën. Perfect voor sporters.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mb-10 w-full max-w-sm">
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-purple-500"></i>
+            <span class="text-gray-700">Extra Energie</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-purple-500"></i>
+            <span class="text-gray-700">0 Calorieën</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-purple-500"></i>
+            <span class="text-gray-700">Sportvriendelijk</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle text-purple-500"></i>
+            <span class="text-gray-700">Pre-workout</span>
+          </div>
+        </div>
+
+        <div class="price-tag bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-2xl px-8 py-4 mb-10">
+          <div class="text-3xl md:text-4xl font-extrabold text-purple-600">€7,99</div>
+          <div class="text-gray-600 text-sm">per verpakking</div>
+        </div>
+
+
+        <a href="product.html?id=2"
+          class="group relative w-full max-w-sm bg-gradient-to-r from-purple-600 to-pink-600 text-white text-lg font-bold py-5 rounded-2xl shadow-xl hover:shadow-purple-300/50 transition-all duration-300 hover:scale-105 overflow-hidden shine-effect block text-center">
+          <span class="relative z-10 inline-flex items-center justify-center gap-3">
+            Bekijk en Bestel <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+    
+
+    <div class="mt-32 text-center relative z-10">
+      <div class="bg-gradient-to-r from-white/50 to-pink-50/50 backdrop-blur-sm rounded-3xl p-12 border border-pink-100/50 shadow-xl">
+        <h3 class="text-3xl font-bold text-gray-800 mb-6">Nog niet zeker welke je nodig hebt?</h3>
+        <p class="text-gray-700 text-lg mb-10 max-w-2xl mx-auto">
+          Neem contact met ons op voor persoonlijk advies. Onze experts helpen je graag bij het maken van de perfecte keuze.
+        </p>
+        <a href="contact.html"
+          class="inline-flex items-center gap-3 border-2 border-pink-400 text-pink-600 font-bold px-10 py-4 rounded-2xl hover:bg-pink-50 transition-all duration-300 hover:scale-105 text-lg">
+          <i class="fas fa-comments"></i> Gratis Advies
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white pt-20 pb-10 relative overflow-hidden">
+  
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 to-purple-500"></div>
+    <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gradient-to-br from-pink-500/10 to-purple-500/10 blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-4 gap-12">
+
+        <div>
+          <div class="flex items-center space-x-3 mb-8">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center shadow-lg">
+              <i class="fas fa-candy-cane text-white text-xl"></i>
+            </div>
+            <div>
+              <span class="text-2xl font-extrabold">Candy0Calories</span>
+            </div>
+          </div>
+          <p class="text-gray-400 mb-8 leading-relaxed">
+            Premium suikervrije snoepjes voor een gezonde levensstijl zonder in te leveren op smaak.
+          </p>
+          <div class="flex space-x-4">
+            <a href="https://facebook.com" target="_blank" class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-tiktok text-xl"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="w-12 h-12 rounded-full bg-gray-800/50 hover:bg-pink-600 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Snelle links</h3>
+          <ul class="space-y-4">
+            <li><a href="index.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+              <i class="fas fa-chevron-right text-xs"></i> Home</a></li>
+            <li><a href="about.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+              <i class="fas fa-chevron-right text-xs"></i> Over ons</a></li>
+            <li><a href="products.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+              <i class="fas fa-chevron-right text-xs"></i> Producten</a></li>
+            <li><a href="faq.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+              <i class="fas fa-chevron-right text-xs"></i> FAQ</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2 inline-flex items-center gap-2">
+              <i class="fas fa-chevron-right text-xs"></i> Contact</a></li>
+          </ul>
+        </div>
+  
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Klantenservice</h3>
+          <ul class="space-y-4">
+            <li><a href="faq.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Veelgestelde vragen</a></li>
+            <li><a href="faq.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Verzending & Levering</a></li>
+            <li><a href="faq.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Retourneren</a></li>
+            <li><a href="faq.html" class="text-gray-400 hover:text-pink-400 transition-colors duration-300 hover:pl-2">Privacybeleid</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-8 pb-2 border-b border-gray-700">Contactgegevens</h3>
+          <ul class="space-y-6">
+            <li class="flex items-start space-x-4">
+              <i class="fas fa-map-marker-alt text-pink-400 mt-1 text-xl"></i>
+              <span class="text-gray-400">Snoepstraat 123, 1000 Brussel</span>
+            </li>
+            <li class="flex items-center space-x-4">
+              <i class="fas fa-phone text-pink-400 text-xl"></i>
+              <span class="text-gray-400">+32 483 18 00 27</span>
+            </li>
+            <li class="flex items-center space-x-4">
+              <i class="fas fa-envelope text-pink-400 text-xl"></i>
+              <span class="text-gray-400">Candy0Calories@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Candy0Calories. Alle rechten voorbehouden.</p>
+        <p class="mt-2">Made with <i class="fas fa-heart text-pink-500"></i> for healthy snacking</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+
+    const TEST_USER = {
+      email: "test@test.com",
+      password: "1234",
+      name: "SuikerVrij",
+      initial: "S"
+    };
+
+    function isLoggedIn() {
+      const user = localStorage.getItem('candyUser');
+      return user !== null;
+    }
+
+    function getCurrentUser() {
+      const user = localStorage.getItem('candyUser');
+      return user ? JSON.parse(user) : null;
+    }
+
+    function loginUser(email, password) {
+   
+      if (email === TEST_USER.email && password === TEST_USER.password) {
+        const userData = {
+          ...TEST_USER,
+          loggedIn: true,
+          timestamp: Date.now()
+        };
+        localStorage.setItem('candyUser', JSON.stringify(userData));
+        updateLoginUI();
+        showNotification(`Welkom terug, ${TEST_USER.name}!`, 'success');
+        return true;
+      } else {
+        showNotification('Foute login gegevens', 'error');
+        return false;
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('candyUser');
+      updateLoginUI();
+      showNotification('Succesvol uitgelogd!', 'info');
+    }
+
+    function updateLoginUI() {
+      const user = getCurrentUser();
+      const userArea = document.getElementById('userArea');
+      const mobileUserArea = document.getElementById('mobileUserArea');
+      
+      if (user && user.loggedIn) {
+
+        if (userArea) {
+          userArea.innerHTML = `
+            <div class="relative">
+              <div class="user-avatar" onclick="toggleUserMenu()">
+                ${user.initial}
+              </div>
+              <div id="userMenu" class="user-menu">
+                <div class="user-info">
+                  <div class="user-name">${user.name}</div>
+                  <div class="user-email">${user.email}</div>
+                </div>
+                <div class="user-menu-item" onclick="window.location.href='profile.html'">
+                  <i class="fas fa-user"></i>
+                  <span>Mijn Profiel</span>
+                </div>
+                <div class="user-menu-item" onclick="window.location.href='orders.html'">
+                  <i class="fas fa-shopping-bag"></i>
+                  <span>Mijn Bestellingen</span>
+                </div>
+                <div class="user-menu-item" onclick="logoutUser()">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Uitloggen</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+        if (mobileUserArea) {
+          mobileUserArea.innerHTML = `
+            <div class="relative">
+              <div class="user-avatar" style="width: 40px; height: 40px; font-size: 1rem;" onclick="toggleMobileUserMenu()">
+                ${user.initial}
+              </div>
+              <div id="mobileUserMenu" class="user-menu" style="right: -10px;">
+                <div class="user-info">
+                  <div class="user-name">${user.name}</div>
+                  <div class="user-email">${user.email}</div>
+                </div>
+                <div class="user-menu-item" onclick="window.location.href='profile.html'">
+                  <i class="fas fa-user"></i>
+                  <span>Mijn Profiel</span>
+                </div>
+                <div class="user-menu-item" onclick="window.location.href='orders.html'">
+                  <i class="fas fa-shopping-bag"></i>
+                  <span>Mijn Bestellingen</span>
+                </div>
+                <div class="user-menu-item" onclick="logoutUser()">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Uitloggen</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+
+        if (userArea) {
+          userArea.innerHTML = `
+            <button onclick="openLoginModal()" class="login-icon-btn hover:scale-105 transition-transform">
+              <i class="fas fa-user"></i>
+            </button>
+          `;
+        }
+        
+        if (mobileUserArea) {
+          mobileUserArea.innerHTML = `
+            <button onclick="openLoginModal()" class="login-icon-btn" style="width: 40px; height: 40px; font-size: 1rem;">
+              <i class="fas fa-user"></i>
+            </button>
+          `;
+        }
+      }
+    }
+
+    function toggleUserMenu() {
+      const menu = document.getElementById('userMenu');
+      if (menu) {
+        menu.classList.toggle('show');
+
+        if (menu.classList.contains('show')) {
+          setTimeout(() => {
+            document.addEventListener('click', closeUserMenuOnClickOutside);
+          }, 10);
+        } else {
+          document.removeEventListener('click', closeUserMenuOnClickOutside);
+        }
+      }
+    }
+
+    function toggleMobileUserMenu() {
+      const menu = document.getElementById('mobileUserMenu');
+      if (menu) {
+        menu.classList.toggle('show');
+        
+
+        if (menu.classList.contains('show')) {
+          setTimeout(() => {
+            document.addEventListener('click', closeMobileUserMenuOnClickOutside);
+          }, 10);
+        } else {
+          document.removeEventListener('click', closeMobileUserMenuOnClickOutside);
+        }
+      }
+    }
+
+    function closeUserMenuOnClickOutside(e) {
+      const menu = document.getElementById('userMenu');
+      const avatar = document.querySelector('.user-avatar');
+      
+      if (menu && avatar && !menu.contains(e.target) && !avatar.contains(e.target)) {
+        menu.classList.remove('show');
+        document.removeEventListener('click', closeUserMenuOnClickOutside);
+      }
+    }
+
+    function closeMobileUserMenuOnClickOutside(e) {
+      const menu = document.getElementById('mobileUserMenu');
+      const avatar = document.querySelector('#mobileUserArea .user-avatar');
+      
+      if (menu && avatar && !menu.contains(e.target) && !avatar.contains(e.target)) {
+        menu.classList.remove('show');
+        document.removeEventListener('click', closeMobileUserMenuOnClickOutside);
+      }
+    }
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || {
+      items: [
+        { id: 1, name: 'Candy0Calories - Appelsmaak', price: 12.95, quantity: 2 },
+        { id: 2, name: 'Candy0Calories - Aardbeismaak', price: 12.95, quantity: 1 }
+      ]
+    };
+
+    function updateCartBadge() {
+      const totalItems = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+      const cartBadge = document.getElementById('cartBadge');
+      const cartBadgeMobile = document.getElementById('cartBadgeMobile');
+      const mobileCartCount = document.getElementById('mobileCartCount');
+      
+      if (totalItems > 0) {
+        if (cartBadge) {
+          cartBadge.textContent = totalItems;
+          cartBadge.classList.remove('hidden');
+          cartBadge.classList.add('animate-bounce');
+          setTimeout(() => cartBadge.classList.remove('animate-bounce'), 500);
+        }
+        if (cartBadgeMobile) {
+          cartBadgeMobile.textContent = totalItems;
+          cartBadgeMobile.classList.remove('hidden');
+        }
+        if (mobileCartCount) {
+          mobileCartCount.textContent = totalItems;
+        }
+      } else {
+        if (cartBadge) cartBadge.classList.add('hidden');
+        if (cartBadgeMobile) cartBadgeMobile.classList.add('hidden');
+        if (mobileCartCount) mobileCartCount.textContent = '0';
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function addToCart(productId, productName, price = 12.95) {
+      const existingItem = cart.items.find(item => item.id === productId);
+      
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.items.push({
+          id: productId,
+          name: productName,
+          price: price,
+          quantity: 1
+        });
+      }
+      
+      updateCartBadge();
+      showNotification(`${productName} toegevoegd aan winkelwagen!`, 'success');
+      
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const languageBtn = document.getElementById('languageBtn');
+    const languageMenu = document.getElementById('languageMenu');
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    if (languageBtn) {
+      languageBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        languageMenu.classList.toggle('hidden');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (languageMenu && !languageBtn.contains(e.target) && !languageMenu.contains(e.target)) {
+        languageMenu.classList.add('hidden');
+      }
+      
+      if (mobileMenu && !mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+
+  
+    document.getElementById('loginModal')?.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeLoginModal();
+      }
+    });
+
+   
+    document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = '<i class="fas fa-spinner loading-spinner mr-2"></i> Bezig met inloggen...';
+      submitBtn.disabled = true;
+      
+      setTimeout(() => {
+        const success = loginUser(email, password);
+        
+        if (success) {
+          closeLoginModal();
+        }
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }, 1000);
+    });
+
+
+    function showNotification(message, type = 'info') {
+      const colors = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        info: 'bg-blue-500',
+        warning: 'bg-yellow-500'
+      };
+      
+      const icon = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+      
+      const notification = document.createElement('div');
+      notification.className = `fixed top-6 right-6 ${colors[type]} text-white px-6 py-4 rounded-xl shadow-2xl z-[1001] transform translate-x-full transition-transform duration-300`;
+      notification.innerHTML = `
+        <div class="flex items-center">
+          <i class="fas ${icon[type]} mr-3 text-xl"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+        notification.classList.add('translate-x-0');
+      }, 10);
+      
+      setTimeout(() => {
+        notification.classList.remove('translate-x-0');
+        notification.classList.add('translate-x-full');
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 5000);
+    }
+
+    function applyLanguage(lang) {
+      const flagMap = {
+        'nl': '🇳🇱',
+        'fr': '🇫🇷',
+        'en': '🇬🇧'
+      };
+      const langMap = {
+        'nl': 'Nederlands',
+        'fr': 'Français',
+        'en': 'English'
+      };
+      
+      if (document.getElementById('selectedFlag')) {
+        document.getElementById('selectedFlag').textContent = flagMap[lang];
+      }
+      if (document.getElementById('selectedLang')) {
+        document.getElementById('selectedLang').textContent = langMap[lang];
+      }
+      if (languageMenu) {
+        languageMenu.classList.add('hidden');
+      }
+      
+      showNotification(`Taal gewijzigd naar ${langMap[lang]}`, 'success');
+    }
+
+    function createSparkle(e) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = e.pageX + 'px';
+      sparkle.style.top = e.pageY + 'px';
+      document.body.appendChild(sparkle);
+      
+      sparkle.animate([
+        { transform: 'scale(0)', opacity: 1 },
+        { transform: 'scale(1.5)', opacity: 0 }
+      ], {
+        duration: 600,
+        easing: 'ease-out'
+      });
+      
+      setTimeout(() => sparkle.remove(), 600);
+    }
+
+
+    document.addEventListener('click', function(e) {
+      if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('button') || e.target.closest('a')) {
+        createSparkle(e);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartBadge();
+      
+      updateLoginUI();
+      
+      const productCards = document.querySelectorAll('.fade-in-up');
+      productCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+
+      setTimeout(() => {
+        if (cart.items.length === 0) {
+          addToCart(1, 'Candy0Calories - Appelsmaak', 12.95);
+          addToCart(2, 'Candy0Calories - Aardbeismaak', 12.95);
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
